@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — a physics sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="vendor/matter.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">TUMBLE<span>WORKS</span></div>
+    <div class="hud-item"><span class="hud-label">Level</span><span id="hudLevel">1 · Reach the Star</span></div>
+    <div class="hud-item"><span class="hud-label">Goal</span><span id="hudGoal">Build a tower that touches the star</span></div>
+    <div class="hud-item"><span class="hud-label">Score</span><span id="hudScore">0</span></div>
+    <div class="hud-item"><span class="hud-label">Parts left</span><span id="hudParts">14</span></div>
+    <button id="btnPause" class="hud-btn" type="button">Pause</button>
+    <button id="btnSound" class="hud-btn" type="button">Sound: on</button>
+    <button id="btnRestart" class="hud-btn" type="button">Restart</button>
+    <button id="btnHelp" class="hud-btn" type="button">Help</button>
+  </header>
+
+  <div id="layout">
+    <aside id="toolbar" aria-label="Build toolbar">
+      <div class="tool-group">
+        <div class="tool-title">Parts</div>
+        <div id="partPalette"></div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-title">Tools</div>
+        <div id="toolRow"></div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-title">Workshop</div>
+        <div id="actionRow"></div>
+      </div>
+      <div class="tool-group">
+        <div class="tool-title">Gravity</div>
+        <div id="gravityRow"></div>
+      </div>
+      <div id="tipBox">Pick a part, then click the bench to place it. R rotates the ghost.</div>
+    </aside>
+
+    <div id="stage">
+      <canvas id="game" width="960" height="700"></canvas>
+
+      <div id="titleOverlay" class="overlay">
+        <div class="panel">
+          <h1>TUMBLE<span>WORKS</span></h1>
+          <p class="tagline">A workshop where everything you build can fall down.</p>
+          <p class="blurb">Stack beams, roll balls, float balloons and light the odd bomb.
+            Build a tower to the star, knock every target off its perch, or just
+            make a glorious mess in free build.</p>
+          <div class="level-pick">
+            <button type="button" data-level="0">1 · Reach the Star</button>
+            <button type="button" data-level="1">2 · Knock 'Em Down</button>
+            <button type="button" data-level="2">3 · Free Build</button>
+          </div>
+          <button id="btnPlay" class="big-btn" type="button">Start building</button>
+          <p class="keys">Mouse: place &amp; drag · R: rotate · Right-click: delete ·
+            Ctrl+Z: undo · Space: pause · F: flip gravity</p>
+        </div>
+      </div>
+
+      <div id="winOverlay" class="overlay hidden">
+        <div class="panel">
+          <h2>Level complete!</h2>
+          <p id="winText">You did it.</p>
+          <p class="score-line">Score this level: <b id="winScore">0</b> · Total: <b id="winTotal">0</b></p>
+          <button id="btnNext" class="big-btn" type="button">Next level</button>
+          <button id="btnReplay" class="plain-btn" type="button">Replay this level</button>
+        </div>
+      </div>
+
+      <div id="loseOverlay" class="overlay hidden">
+        <div class="panel">
+          <h2>Out of parts!</h2>
+          <p id="loseText">The goal is still standing. Try a different build.</p>
+          <button id="btnRetry" class="big-btn" type="button">Try again</button>
+          <button id="btnFreebuild" class="plain-btn" type="button">Go to Free Build</button>
+        </div>
+      </div>
+
+      <div id="helpOverlay" class="overlay hidden">
+        <div class="panel">
+          <h2>How to play</h2>
+          <ul class="help-list">
+            <li><b>Build:</b> pick a part in the toolbar, move the ghost over the bench, click to place. R rotates it 15°.</li>
+            <li><b>Move:</b> drag any placed part around. It stays where physics lets it.</li>
+            <li><b>Delete:</b> right-click a part, or pick the Delete tool and click it.</li>
+            <li><b>Rope:</b> pick Rope, click one part, then click another to tie them together.</li>
+            <li><b>Bomb:</b> place it, then click it to detonate — or let a hard landing set it off.</li>
+            <li><b>Balloon:</b> floats up. Tie things to it with rope and watch them fly.</li>
+            <li><b>Gravity flip (F):</b> the whole world falls up. Great for un-sticking a tower.</li>
+            <li><b>Level 2:</b> the cannon fires balls and bombs where you click. Knock all five gold targets off the platform.</li>
+          </ul>
+          <button id="btnCloseHelp" class="big-btn" type="button">Got it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="hints">
+    <span>1–8 parts · M move · D delete · R rotate · Ctrl+Z undo · Space pause · F flip gravity · G snap grid</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
